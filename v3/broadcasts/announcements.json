@@ -1,6 +1,6 @@
 {
   "version": "3.2.0",
-  "updatedAt": "2026-10-12T12:17:40.043Z",
+  "updatedAt": "2026-12-02T14:51:57.851Z",
   "banner": {
     "active": false,
     "badge": "",
@@ -8,6 +8,19 @@
     "link": ""
   },
   "broadcasts": [
+    {
+      "id": "bth_notif_1796223117851",
+      "type": "youtube",
+      "title": "TradingView Alternative? 😍 BTH OS – FREE",
+      "desc": "BTH OS – FREE Trading Software | Complete Demo & Features",
+      "message": "BTH OS – FREE Trading Software | Complete Demo & Features",
+      "target": "All Users",
+      "time": "Just now",
+      "timestamp": 1796223117851,
+      "clicks": 0,
+      "link": "https://youtu.be/UR3WRVSirdY?si=El_Lh6hgw6X6deq9",
+      "actionUrl": "https://youtu.be/UR3WRVSirdY?si=El_Lh6hgw6X6deq9"
+    },
     {
       "id": "bth_notif_1791807460042",
       "type": "youtube",
