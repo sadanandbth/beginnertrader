@@ -1,5 +1,58 @@
 {
-  "version": "6.0.0",
-  "updatedAt": "2026-12-09T00:00:00Z",
-  "indicators": []
+  "engineVersion": "6.0.0",
+  "releaseDate": "2026-12-09T14:38:03.869Z",
+  "changelog": "BTH Script v6",
+  "maintenance": {
+    "active": false,
+    "title": "We'll be right back",
+    "message": "BTH Terminal is currently undergoing scheduled infrastructure upgrades. We will be back online shortly.",
+    "supportLink": "https://telegram.me/+EV4khEeJ5XozYmM1",
+    "supportText": "Join Official Telegram Channel"
+  },
+  "upgradeGuard": {
+    "active": false,
+    "targetVersion": "6.0.0",
+    "title": "BTH OS v6.0 UPGRADE AVAILABLE",
+    "header": "Upgrade Required to Continue Trading",
+    "message": "A new version of BTH OS (v6.0.0) is available. Please update your system to continue.",
+    "downloadUrl": "https://bthalgo.com/downloads/BTH_OS_Setup.exe",
+    "buttonText": "Download & Install BTH OS",
+    "dataSafetyNote": "Your trade journal, watchlist, and PRO license will be 100% preserved during update."
+  },
+  "mathPatches": [],
+  "newIndicators": [
+    {
+      "id": "bth_buy_sell_only_no_repaint__1796826966411",
+      "name": "BUY SELL ONLY (No Repaint)",
+      "shortName": "BUY SELL ONLY (No Repaint)",
+      "category": "All Indicators",
+      "description": "Use with stochastics momentum index indicator",
+      "overlay": true,
+      "isBTH": true,
+      "isVIP": false,
+      "isNew": true,
+      "version": "6.0.0",
+      "savedAt": "2026-12-09T14:36:06.411Z",
+      "script": "BTH_ENC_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",
+      "isProtected": true
+    }
+  ],
+  "indicators": [
+    {
+      "id": "bth_buy_sell_only_no_repaint__1796826966411",
+      "name": "BUY SELL ONLY (No Repaint)",
+      "shortName": "BUY SELL ONLY (No Repaint)",
+      "category": "All Indicators",
+      "description": "Use with stochastics momentum index indicator",
+      "overlay": true,
+      "isBTH": true,
+      "isVIP": false,
+      "isNew": true,
+      "version": "6.0.0",
+      "savedAt": "2026-12-09T14:36:06.411Z",
+      "script": "BTH_ENC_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",
+      "isProtected": true
+    }
+  ],
+  "aiPromptAdditions": []
 }
