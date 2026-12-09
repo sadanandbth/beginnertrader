@@ -1,8 +1,7 @@
 {
-  "systemStatus": "OPTIMAL",
-  "engineVersion": "3.2.0",
-  "engineTarget": "@bth_script_v3",
-  "emergencyKillSwitch": false,
-  "maintenanceActive": false,
-  "lastVerified": "2026-10-10T15:15:00Z"
+  "active": true,
+  "title": "We'll be right back",
+  "message": "BTH Terminal is currently undergoing scheduled infrastructure upgrades. We will be back online shortly.",
+  "supportLink": "https://telegram.me/+EV4khEeJ5XozYmM1",
+  "supportText": "Join Official Telegram Channel"
 }
