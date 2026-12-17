@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<title>BTH OS 3.0 Pricing | bthalgo.com</title>
+<meta name="description" content="Choose your BTH OS 3.0 plan: Free Edition, Broker VIP Partner, Essential, PRO, and Master Course bundles.">
+<meta name="theme-color" content="#060812" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BTH OS">
+<meta name="application-name" content="BTH OS">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#eef2ff;--mute:#a4aec8;--teal:#2de2c0;--blue:#4c8dff;--vio:#8b5cf6;--pink:#ff5fa2;--amber:#f5b83d;--gold:#d4af37;
+  --gl:rgba(255,255,255,.06);--gb:rgba(255,255,255,.15);--bl:12px;
+  --bg:#060812;--bg2:#0b1020;--glass-bg:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));
+  --glass-fallback:rgba(20,24,44,.92);--shadow:0 30px 70px -30px rgba(0,0,0,.7);
+  --safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom);
+  --safe-left:env(safe-area-inset-left);--safe-right:env(safe-area-inset-right);
+}
+html[data-theme="light"]{
+  --ink:#0a0f1e;--mute:#1f2937;--teal:#0f766e;--blue:#1e40af;--vio:#5b21b6;--pink:#9d174d;--amber:#78350f;
+  --gl:rgba(0,0,0,.06);--gb:rgba(0,0,0,.18);
+  --bg:#f1f5f9;--bg2:#ffffff;--glass-bg:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.92));
+  --glass-fallback:rgba(255,255,255,.98);--shadow:0 12px 32px -16px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Sora,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;min-height:100vh;min-height:100dvh}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+.w{width:min(1160px,calc(100% - 32px - var(--safe-left) - var(--safe-right)));margin-inline:auto}
+@media (max-width:480px){.w{width:calc(100% - 24px - var(--safe-left) - var(--safe-right))}}
+
+.glass{position:relative;background:var(--glass-bg);border:1px solid var(--gb);border-radius:20px;-webkit-backdrop-filter:blur(var(--bl)) saturate(140%);backdrop-filter:blur(var(--bl)) saturate(140%);box-shadow:var(--shadow);transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@supports not (backdrop-filter:blur(1px)){.glass{background:var(--glass-fallback)}}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top)}
+.nav{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 18px;border-radius:99px;margin:10px 16px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;margin-right:auto;letter-spacing:-.02em;font-size:15px}
+.logo i{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 0 16px var(--teal);flex-shrink:0}
+nav ul{display:none;list-style:none;gap:4px;margin-right:8px}
+nav ul a{padding:8px 14px;border-radius:99px;font-size:14px;color:var(--mute);transition:.2s;display:block}
+nav ul a:hover{color:var(--ink);background:var(--gl)}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.menu{display:none;flex-direction:column;margin:8px 16px 0;padding:8px 16px;border-radius:20px}
+.menu.open{display:flex}
+.menu a{padding:12px 0;color:var(--mute);border-bottom:1px solid var(--gb);font-size:15px;min-height:44px;display:flex;align-items:center}
+.menu a:last-child{border:0}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;font:700 15px Sora,sans-serif;color:#fff;border:1px solid var(--gb);background:var(--gl);cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .3s;touch-action:manipulation}
+.btn:active{transform:scale(.96)}
+.btn.p{border:0;color:#04110e;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 10px 34px -10px var(--teal)}
+html[data-theme="light"] .btn{color:#0f172a;background:#f1f5f9;border-color:#cbd5e1}
+html[data-theme="light"] .btn:hover{background:#e2e8f0;border-color:#94a3b8}
+html[data-theme="light"] .btn.p{color:#ffffff;border:0;background:linear-gradient(135deg,#0d9488,#2563eb)}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translate3d(-120%,0,0);animation:sh 3.8s infinite}
+.btn.s{min-height:42px;padding:0 18px;font-size:13px}
+.btn.block{width:100%}
+
+.hero{padding:112px 0 44px;text-align:center}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:28px}
+.hero-copy{min-width:0}
+.hero .lead{margin:0 auto}
+.hero-visual{position:relative;width:min(100%,640px);margin:0 auto;padding:8px;border:1px solid var(--gb);border-radius:24px;background:var(--glass-bg);box-shadow:var(--shadow)}
+.hero-screen{overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:17px;background:#080b13}
+.hero-screen-main{position:relative;aspect-ratio:1.66}
+.hero-screen-main img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-screen-inset{position:absolute;right:16px;bottom:16px;width:34%;aspect-ratio:1.66;border:3px solid var(--bg);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.hero-screen-inset img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-caption{position:absolute;left:16px;bottom:16px;max-width:calc(66% - 24px);padding:7px 11px;border:1px solid rgba(255,255,255,.18);border-radius:99px;background:rgba(6,8,18,.82);color:#eef2ff;font-size:11px;font-weight:700;letter-spacing:.02em;backdrop-filter:blur(8px)}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:99px;font-size:13px;color:var(--mute)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:bl 1.6s infinite;flex-shrink:0}
+.pill b{color:var(--ink)}
+h1{font-size:clamp(30px,6.2vw,64px);font-weight:800;line-height:1.06;letter-spacing:-.03em;max-width:16ch;margin:18px auto 14px}
+h1 span{background:linear-gradient(90deg,var(--teal),var(--blue) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:clamp(15px,4vw,18px);max-width:620px;margin:0 auto 28px}
+.cta{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto}
+.cta .btn{width:100%}
+
+.f{padding:40px 0;contain:layout style paint}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch;min-width:0}
+.card{display:flex;flex-direction:column;gap:0;padding:24px;align-items:stretch;min-width:0;max-width:100%;align-self:stretch}
+.card>div{display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0;width:100%}
+.card .badge{align-self:flex-start}
+.card h2,.card p,.card li,.card .price small{min-width:0;overflow-wrap:anywhere}
+.card .cta{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:auto!important;padding-top:16px;max-width:100%}
+.card .cta .btn{width:100%;min-width:0;white-space:normal;line-height:1.35;text-align:center}
+.k{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:700;color:var(--c,var(--teal));background:var(--gl);border:1px solid var(--gb);margin-bottom:12px}
+h2{font-size:clamp(22px,5.5vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}
+.tx p{color:var(--mute);font-size:15px;margin-bottom:14px}
+.ls{list-style:none;display:grid;gap:8px;font-size:14px}
+.ls li{position:relative;padding-left:24px;line-height:1.5}
+.ls li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--teal));opacity:.9}
+.ls li::after{content:"";position:absolute;left:4px;top:9.5px;width:6px;height:3px;border-left:2px solid #04110e;border-bottom:2px solid #04110e;transform:rotate(-45deg)}
+
+.price{font-size:clamp(28px,7vw,40px);font-weight:800;line-height:1;margin:8px 0 4px}
+.price small{font-size:14px;font-weight:500;color:var(--mute)}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(45,226,192,.16);color:var(--teal)}
+.badge.hot{background:rgba(255,95,162,.16);color:var(--pink)}
+
+.compare{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+.compare th,.compare td{padding:10px 12px;border-bottom:1px solid var(--gb);text-align:left}
+.compare th{color:var(--ink);font-weight:700;background:var(--gl)}
+.compare td:first-child{color:var(--mute)}
+.compare .win{color:var(--teal);font-weight:700}
+
+footer{padding:10px 0 calc(24px + env(safe-area-inset-bottom));text-align:center;color:var(--mute);font-size:12.5px}
+
+.rv{opacity:0;transform:translate3d(0,30px,0) scale(.98);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@keyframes sh{to{transform:translate3d(120%,0,0)}}
+@keyframes bl{50%{opacity:.3}}
+@keyframes up{from{opacity:0;transform:translate3d(0,26px,0)}}
+.hero .pill,.hero h1,.hero .lead,.hero .cta{animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1{animation-delay:.1s}.hero .lead{animation-delay:.2s}.hero .cta{animation-delay:.3s}
+
+@media (max-width:639px){
+  .w{width:calc(100% - 32px)}
+  .hero-visual{width:100%;padding:4px;border-radius:14px;margin:0;max-width:100%}
+  .hero-screen-main{border-radius:12px;aspect-ratio:16/9}
+  .hero-screen video{border-radius:12px;object-fit:contain!important;background:#000;width:100%!important;height:100%!important}
+  .hero-caption{font-size:10px;padding:5px 8px;max-width:calc(100% - 16px)}
+  .card{padding:16px}
+  .grid2,.grid3{gap:12px}
+}
+@media (min-width:640px){
+  .cta{flex-direction:row;max-width:none;justify-content:center}
+  .cta .btn{width:auto;min-width:180px}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media (min-width:760px){
+  .hero{padding-top:132px;text-align:left}
+  .hero .w{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px}
+  .hero h1{margin:18px 0 14px}
+  .hero .lead{margin:0}
+  .hero-visual{margin:0}
+.hero-screen video{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:16px;object-fit:cover}
+}
+@media (min-width:800px){
+  nav ul{display:flex}
+  .ib.mb,.menu{display:none!important}
+  .hero{padding-top:140px}
+}
+@media (min-width:920px){
+  .card{padding:28px}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1120px){
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <div class="nav glass">
+  <a href="#top" class="logo"><i></i>BTH OS</a>
+  <nav aria-label="Main"><ul><li><a href="#pricing">Pricing</a></li><li><a href="https://bthalgo.com/docs/">Docs</a></li></ul></nav>
+  <button class="ib" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">🌙</button>
+  <button class="ib mb" id="bg" aria-label="Menu" aria-expanded="false" aria-controls="mn">☰</button>
+ </div>
+ <div class="menu glass" id="mn" role="dialog" aria-label="Navigation menu">
+  <a href="#top">Home</a><a href="#pricing">Pricing</a><a href="https://bthalgo.com/docs/">Docs</a>
+  <a href="#" id="themeToggleMenu">Toggle theme</a>
+ </div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+ <div class="hero-copy">
+  <span class="pill glass"><i></i><b>BTH OS v3.0</b>&nbsp;Pricing & Plans</span>
+  <h1>Choose your <span>trading edge</span></h1>
+  <p class="lead">Start 100% free, claim 3-months free VIP by opening a partner broker account, or upgrade to the Master Course bundle.</p>
+ </div>
+ <div class="hero-visual" role="group" aria-label="BTH OS product screenshots">
+  <figure class="hero-screen hero-screen-main"><video autoplay muted loop playsinline preload="metadata" poster="images/multichart.webp" src="https://cdn.jsdelivr.net/gh/sadanandbth/beginnertrader@main/images/demo.mp4" aria-label="BTH OS product demo">Your browser does not support video.</video></figure>
+ </div>
+</div></section>
+<section class="f" id="pricing"><div class="w">
+ <div style="text-align:center;margin-bottom:24px"><span class="k" style="--c:var(--teal)">02 / Access Plans</span><h2>Choose Your BTH OS Plan</h2><p class="lead" style="margin:0 auto">Transparent plans for every stage of your trading workflow.</p></div>
+
+ <div class="grid3">
+  <!-- Free Edition -->
+  <div class="card glass rv" style="--c:var(--teal)">
+   <div><span class="badge">FREE</span><h2 style="font-size:20px;margin-top:8px">Free Edition</h2>
+   <p>Desktop trading cockpit with zero login barrier and local offline capabilities.</p>
+   <div class="price">₹0 <small>/ forever free</small></div>
+   <ul class="ls" style="margin-top:12px"><li>Zero Login Barrier — Instant launch</li><li>Full BTH Terminal Access</li><li>BTH AI Agent (BTH Script V6): 1-Tap SMC (BOS, CHoCH, Unmitigated OB &amp; FVG)</li><li>Liquidity &amp; Sweeps (BSL/SSL), Premium/Discount + OTE &amp; PDH/PDL</li><li>Smart 1:3 RR Visualizer + Setup Probability % &amp; Confluence Gate</li><li>Auto Clean Trendlines, Key-Level Candle Patterns &amp; RSI(14) Divergence</li><li>ADX Market Condition (Trending vs Choppy) &amp; Multi-Chart Selective Clear</li><li>Unlimited AI Scans — BTH Image Analyzer</li><li>AI Image & Chart Analyzer</li><li>Indian Market Chart Free (Zero Delay)</li><li>Upgraded Two-Pane Broker Connect: Dhan &amp; Angel One Direct Sync (100% Free)</li><li>Forward Signal to Telegram (With Watermark)</li><li>Custom Indicator + BTH Advanced Indicator</li><li>Paper Trading with Live & Historical Chart</li></ul>
+   <div class="cta" style="margin-top:16px;max-width:none"><a class="btn s" href="https://bthalgo.com/download/">Windows</a><a class="btn s" href="https://bthalgo.com/download/android/">Android</a></div>
+  </div>
+  </div>
+
+  <!-- Broker VIP Partner -->
+  <div class="card glass rv" style="--c:var(--pink)">
+   <div><span class="badge hot">100% FREE VIP OFFER</span><h2 style="font-size:20px;margin-top:8px">Broker VIP Partner</h2>
+   <p>Open a free Demat in Dhan or Angel One via our link & get 3 months PRO VIP free.</p>
+   <div class="price">₹0 <small>/ 3-months free VIP</small></div>
+   <ul class="ls" style="margin-top:12px"><li>BTH OS PRO 3-Months VIP Key (100% Free)</li><li>Free Dhan or Angel One Demat</li><li>BTH VIP Indicators (Full VIP Unlocked)</li><li>UNLIMITED AI Scans — BTH Ultrafast Engine</li><li>Advanced Option Trading Chain (Full Access)</li><li>Order Flow & Delta</li><li>Institutional Radar (Stocks Scanner)</li><li>MT5 Connector with Advanced Trading Panel</li><li>More Smooth (Upto 120 FPS)</li><li>Dhan & Angel One Direct Broker Sync</li><li>Forward Signal to Telegram (Custom Watermark)</li><li>Paper Trading with Live & Historical Chart</li><li>Everything Unlocked</li></ul>
+   <div class="cta" style="margin-top:16px;max-width:none;flex-direction:column">
+    <a class="btn s" href="https://join.dhan.co/?invite=PGMIL25182" target="_blank" rel="noopener">Open Dhan</a>
+    <a class="btn s" href="https://www.angelone.in/signup/register?rne_source=DRA&btype=&referrer=SDAUK%3A%3Arne_source%3DDRA%3A%3Abtype%3D&source_caller=api&pid=KYC&SbTag=U0RBVUs%3D&deep_link_value=referrer%3DSDAUK%3A%3Arne_source%3DDRA%3A%3Abtype%3D&c=referral" target="_blank" rel="noopener">Open Angel One</a>
+    <a class="btn p s" href="https://api.whatsapp.com/send?phone=919855052263&text=Hello%20BTH%20Team%2C%0A%0AI%20have%20opened%20my%20broker%20account%20via%20your%20link.%20Please%20activate%20my%20Free%20BTH%20OS%20VIP%20Access.%0A%0AMy%20Verification%20Details%3A%0A%E2%80%A2%20Full%20Name%3A%20%0A%E2%80%A2%20Registered%20Email%3A%20%0A%E2%80%A2%20Broker%20(Dhan%2FAngel%20One)%3A%20%0A%E2%80%A2%20Client%20ID%20%2F%20UCC%3A%20%0A%0AThank%20you" target="_blank" rel="noopener">Claim 3-Mo Free VIP</a>
+   </div>
+  </div>
+  </div>
+
+  <!-- Essential -->
+  <div class="card glass rv" style="--c:var(--blue)">
+   <div><span class="badge">MONTHLY PRO ACCESS</span><h2 style="font-size:20px;margin-top:8px">Essential</h2>
+   <p>1-months pro license for active full-time desktop traders.</p>
+   <div class="price">₹539 <small>/ 1-months key</small></div>
+   <ul class="ls" style="margin-top:12px"><li>BTH OS PRO 1-months Standalone Key</li><li>BTH VIP Indicators Auto-Synced</li><li>UNLIMITED AI Scans (BTH Ultrafast Engine)</li><li>Advanced Option Trading Chain (Unlocked)</li><li>Order Flow & Delta</li><li>Institutional Radar (Stocks Scanner)</li><li>MT5 Connector with Advanced Trading Panel</li><li>More Smooth (Upto 120 FPS)</li><li>Dhan & Angel One Broker Sync</li><li>Forward Signal to Telegram (Custom Watermark)</li><li>Paper Trading with Live & Historical Chart</li><li>Dedicated Developer Tech Support</li><li>Everything Unlocked</li></ul>
+   <div class="cta" style="margin-top:16px;max-width:none"><a class="btn p s" href="https://superprofile.bio/vp/E9U6Y9og" target="_blank" rel="noopener">Get PRO Key</a></div>
+  </div>
+  </div>
+
+  <!-- PRO Standalone BONUS -->
+  <div class="card glass rv" style="--c:var(--gold);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),var(--shadow)">
+   <div><span class="badge hot" style="background:rgba(212,175,55,.18);color:var(--gold)">🎁 1 MONTH EXTRA FREE</span><h2 style="font-size:20px;margin-top:8px">PRO Standalone BONUS</h2>
+   <p>Full PRO access for active desktop traders. Pay for 2 months and get 1 extra month free.</p>
+   <div class="price">₹1,078 <small>/ one-time · 3 months total</small></div>
+   <ul class="ls" style="margin-top:12px"><li>BTH OS PRO 2-months + 1 months extra key free</li><li>BTH VIP Indicators Auto-Synced</li><li>UNLIMITED AI Scans (BTH Ultrafast Engine)</li><li>Advanced Option Trading Chain (Unlocked)</li><li>Order Flow & Delta</li><li>Institutional Radar (Stocks Scanner)</li><li>MT5 Connector with Advanced Trading Panel</li><li>More Smooth (Upto 120 FPS)</li><li>Dhan & Angel One Broker Sync</li><li>Forward Signal to Telegram (Custom Watermark)</li><li>Paper Trading with Live & Historical Chart</li><li>Dedicated Developer Tech Support</li><li>Everything Unlocked</li></ul>
+   <div class="cta" style="margin-top:16px;max-width:none"><a class="btn p s" href="https://superprofile.bio/vp/bth-os-v2-pro-license" target="_blank" rel="noopener">Get PRO + Free Month ↗</a></div>
+  </div>
+  </div>
+
+  <!-- Master Course + VIP -->
+  <div class="card glass rv" style="--c:var(--gold);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),var(--shadow)">
+   <div><span class="badge hot" style="background:rgba(212,175,55,.18);color:var(--gold)">⭐ POPULAR · 🎓 MASTER COURSE + FREE VIP</span><h2 style="font-size:20px;margin-top:8px">Master Course + VIP Bundle</h2>
+   <p>BTH Algo v4.6 Master Course + 3 months PRO VIP access.</p>
+   <div class="price">₹1,499 <small>/ course + 3 months PRO VIP</small></div>
+   <ul class="ls" style="margin-top:12px"><li>BTH Algo v4.6 Master Course (Full Training)</li><li>BTH OS PRO 3 months VIP Key (Included Free)</li><li>BTH VIP Indicators (Full VIP Unlocked)</li><li>UNLIMITED AI Scans — BTH Ultrafast Engine</li><li>Advanced Option Trading Chain (Full Access)</li><li>Order Flow & Delta</li><li>Institutional Radar (Stocks Scanner)</li><li>MT5 Connector with Advanced Trading Panel</li><li>More Smooth (Upto 120 FPS)</li><li>Dhan & Angel One Direct Broker Sync</li><li>Forward Signal to Telegram (Custom Watermark)</li><li>Paper Trading with Live & Historical Chart</li><li>Everything Unlocked</li></ul>
+   <div class="cta" style="margin-top:16px;max-width:none"><a class="btn p s" href="https://superprofile.bio/course/beginnertraderhelper?checkout=true" target="_blank" rel="noopener">Get Course + VIP Key (₹1,499)</a></div>
+  </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- Comparison table -->
+<footer><div class="w"><p style="color:var(--mute);font-size:12px;max-width:720px;margin:0 auto 12px">Risk Disclosure & Regulatory Disclaimer: Beginner Trader Helper™ and BTH OS 3.0 are educational and analytical trading software utilities. We are NOT registered with SEBI, SEC, or any financial authority, and we do NOT provide financial or investment advice. Trading involves substantial financial risk.</p>© <span id="y"></span> Beginner Trader Helper · bthalgo.com · <a href="https://bthalgo.com" style="color:var(--teal);font-weight:700">Back to Main Website (bthalgo.com)</a></div></footer>
+
+<script>
+(()=> {
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  $('#y').textContent=new Date().getFullYear();
+  const bg=$('#bg'),mn=$('#mn');
+  const toggleMenu=o=>{const oo=o??!mn.classList.contains('open');mn.classList.toggle('open',oo);bg.setAttribute('aria-expanded',String(oo));bg.textContent=oo?'✕':'☰';document.body.style.overflow=oo?'hidden':'';};
+  bg.onclick=()=>toggleMenu(); mn.onclick=e=>{if(e.target.tagName==='A')toggleMenu(false);};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  $$('.rv').forEach(el=>io.observe(el));
+  if(matchMedia('(hover:hover)').matches)$$('.glass').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true}));
+  const themeToggle=$('#themeToggle');
+  const applyTheme=t=>{if(t==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');if(themeToggle)themeToggle.textContent=t==='light'?'☀️':'🌙';localStorage.setItem('bth-theme',t);};
+  applyTheme(localStorage.getItem('bth-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+  themeToggle&&(themeToggle.onclick=()=>{const c=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';applyTheme(c==='light'?'dark':'light');});
+  const tm=$('#themeToggleMenu'); tm&&(tm.onclick=e=>{e.preventDefault();themeToggle&&themeToggle.click();});
+  if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+  addEventListener('resize',()=>{if(innerWidth>=800)toggleMenu(false);});
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b437bbad6a0aea',t:'MTc5NzQ5MjU3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b437bbad6a0aea',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
