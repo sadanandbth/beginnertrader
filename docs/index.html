@@ -1,149 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
-<title>@bth_script_v3 Docs | BTH OS 3.0</title>
-<meta name="description" content="Official documentation for @bth_script_v3: write custom indicators, inputs, plots, tables, and alerts inside BTH OS 3.0.">
-<meta name="theme-color" content="#060812" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: light)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#eef2ff;--mute:#a4aec8;--teal:#2de2c0;--blue:#4c8dff;--vio:#8b5cf6;--pink:#ff5fa2;--amber:#f5b83d;
-  --gl:rgba(255,255,255,.06);--gb:rgba(255,255,255,.15);--bl:12px;
-  --bg:#060812;--bg2:#0b1020;--glass-bg:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));
-  --glass-fallback:rgba(20,24,44,.92);--shadow:0 30px 70px -30px rgba(0,0,0,.7);
-  --code-bg:rgba(6,8,18,.85);
-  --safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom);
-  --safe-left:env(safe-area-inset-left);--safe-right:env(safe-area-inset-right);
-}
-html[data-theme="light"]{
-  --ink:#0a0f1e;--mute:#334155;--teal:#0f766e;--blue:#1e40af;--vio:#5b21b6;--pink:#9d174d;--amber:#78350f;
-  --gl:rgba(0,0,0,.06);--gb:rgba(0,0,0,.16);
-  --bg:#f1f5f9;--bg2:#ffffff;--glass-bg:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.92));
-  --glass-fallback:rgba(255,255,255,.98);--shadow:0 12px 32px -16px rgba(0,0,0,.16);
-  --code-bg:#0f172a;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Sora,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.w{width:min(1160px,calc(100% - 32px - var(--safe-left) - var(--safe-right)));margin-inline:auto}
-@media (max-width:480px){.w{width:calc(100% - 24px - var(--safe-left) - var(--safe-right))}}
-.glass{position:relative;background:var(--glass-bg);border:1px solid var(--gb);border-radius:20px;-webkit-backdrop-filter:blur(var(--bl)) saturate(140%);backdrop-filter:blur(var(--bl)) saturate(140%);box-shadow:var(--shadow)}
-header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top)}
-.nav{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 18px;border-radius:99px;margin:10px 16px 0}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;margin-right:auto;letter-spacing:-.02em;font-size:15px}
-.logo i{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 0 16px var(--teal);flex-shrink:0}
-nav ul{display:none;list-style:none;gap:8px;margin-right:8px;align-items:center}
-nav ul a{padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;color:var(--mute);transition:.18s;display:inline-flex;align-items:center;border:1px solid transparent}
-nav ul a:hover{color:var(--ink);background:var(--gl);border-color:var(--gb)}
-nav ul a.nav-btn-v3{color:var(--teal);background:rgba(45,226,192,.1);border-color:rgba(45,226,192,.32)}
-nav ul a.nav-btn-v3:hover{background:rgba(45,226,192,.2);border-color:var(--teal)}
-nav ul a.nav-btn-v6{color:var(--blue);background:rgba(76,141,255,.12);border-color:rgba(76,141,255,.35)}
-nav ul a.nav-btn-v6:hover{background:rgba(76,141,255,.22);border-color:var(--blue)}
-.ib{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.menu{display:none;flex-direction:column;margin:8px 16px 0;padding:8px 16px;border-radius:20px}
-.menu.open{display:flex}
-.menu a{padding:12px 0;color:var(--mute);border-bottom:1px solid var(--gb);font-size:15px;min-height:44px;display:flex;align-items:center}
-.menu a:last-child{border:0}
-@media (min-width:860px){nav ul{display:flex}.hb{display:none}}
 
-.docs-shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;padding:88px 0 64px;align-items:start}
-.docs-sidebar{position:sticky;top:84px;padding:16px;border-radius:18px;display:flex;flex-direction:column;gap:14px}
-.side-group-title{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);padding:0 10px}
-.side-group-title.v6{color:var(--blue)}
-.side-links{display:flex;flex-direction:column;gap:3px}
-.side-link{padding:7px 10px;border-radius:10px;font-size:13.5px;color:var(--mute);transition:.15s;display:flex;align-items:center;gap:9px}
-.side-link:hover,.side-link.active{color:var(--teal);background:rgba(45,226,192,.12);font-weight:700}
-.side-link.active{border-left:3px solid var(--teal)}
-.side-num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:800;color:var(--teal);opacity:.9}
-.side-link.v6-highlight{background:rgba(76,141,255,.12);border:1px solid rgba(76,141,255,.35);color:var(--blue);font-weight:700}
-.side-link.v6-highlight .side-num{color:var(--blue)}
-.disclaimer-box{background:rgba(245,184,61,.12);border:1px solid rgba(245,184,61,.45);border-left:4px solid var(--amber);border-radius:12px;padding:14px 16px;color:var(--ink);font-size:13.5px;line-height:1.55}
-.disclaimer-box strong{color:var(--amber);display:block;margin-bottom:4px;font-size:13px;letter-spacing:.03em;text-transform:uppercase}
-.docs-main{display:flex;flex-direction:column;gap:20px;min-width:0}
-@media (max-width:860px){
-  .docs-shell{grid-template-columns:1fr;padding:82px 0 48px;gap:14px}
-  .docs-sidebar{position:static;flex-direction:row;overflow-x:auto;padding:10px 12px;gap:10px;white-space:nowrap}
-  .side-links{flex-direction:row;gap:6px}
-  .side-group-title{display:none}
-}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
-.card{padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0;overflow:hidden}
-@media (max-width:600px){.card{padding:18px 16px}.hero{padding:98px 0 28px}}
-.card.full{grid-column:1 / -1}
-.badge{display:inline-block;width:fit-content;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(45,226,192,.14);color:var(--teal);border:1px solid rgba(45,226,192,.3)}
-.card h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.card p{font-size:14px;color:var(--mute)}
-.ls{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
-.ls li{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;word-break:break-word}
-.ls li::before{content:"▸";color:var(--teal);font-weight:800}
-code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;padding:2px 6px;border-radius:6px;background:var(--gl);border:1px solid var(--gb);color:var(--teal);word-break:break-word}
-.code-wrap{position:relative;background:var(--code-bg);border:1px solid var(--gb);border-radius:14px;padding:14px;overflow-x:auto;max-width:100%}
-.code-wrap pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;color:#e2e8f0;margin:0;white-space:pre;overflow-x:auto}
-.copy-btn{position:absolute;top:10px;right:10px;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#e2e8f0;font-size:11.5px;font-weight:700;cursor:pointer}
-.copy-btn:hover{border-color:var(--teal);color:var(--teal)}
-footer{padding:28px 0 42px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--gb)}
-</style>
-</head>
-<body>
-<header>
-  <div class="nav glass">
-    <a class="logo" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i></i><span>BTH OS</span></a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="https://bthalgo.com/pricing/">Pricing</a></li>
-        <li><a class="nav-btn-v3" href="#quickstart">@bth_script_v3</a></li>
-        <li><a class="nav-btn-v6" href="#bth-script-v6">//bth_script_v6</a></li>
-      </ul>
-    </nav>
-    <button class="ib" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">🌙</button>
-    <button class="ib hb" id="menuBtn" aria-label="Toggle menu">☰</button>
-  </div>
-  <div class="menu glass" id="mobileMenu">
-    <a href="https://bthalgo.com/pricing/">Pricing</a>
-    <a href="#quickstart">@bth_script_v3 Docs</a>
-    <a href="#bth-script-v6">//bth_script_v6 Docs</a>
-  </div>
-</header>
-
-<main class="w docs-shell">
-  <!-- Left Sticky API Docs Sidebar -->
-  <aside class="docs-sidebar glass" aria-label="Documentation Navigation">
-    <div class="side-group-title">GETTING STARTED</div>
-    <div class="side-links">
-      <a class="side-link active" href="#quickstart"><span class="side-num">01</span><span>Quick Start</span></a>
-      <a class="side-link" href="#v3-inputs"><span class="side-num">02</span><span>Inputs Schema</span></a>
-      <a class="side-link" href="#v3-ta"><span class="side-num">03</span><span>TA Helpers</span></a>
-    </div>
-    <div class="side-group-title" style="margin-top:6px">RENDERING</div>
-    <div class="side-links">
-      <a class="side-link" href="#v3-visuals"><span class="side-num">04</span><span>Plots &amp; Tables</span></a>
-      <a class="side-link" href="#v3-alerts"><span class="side-num">05</span><span>Alerts &amp; Execution</span></a>
-    </div>
-    <div class="side-group-title v6" style="margin-top:6px">SCRIPT</div>
-    <div class="side-links">
-      <a class="side-link v6-highlight" href="#bth-script-v6"><span class="side-num">06</span><span>//bth_script_v6</span></a>
-    </div>
-  </aside>
-
-  <!-- Right Main Documentation Content -->
-  <div class="docs-main">
-    <section class="grid" id="quickstart">
-    <!-- 1. Quick Start -->
-    <div class="card glass full">
-      <span class="badge">1. Quick Start (TypeScript / ES6)</span>
-      <h2>Your First @bth_script_v3 Indicator (EMA 9/21 Crossover)</h2>
-      <p>Paste this native ES6 / TypeScript script into <b>Indicators &amp; Strategies → My Scripts</b> inside BTH Terminal and click <b>Add to Chart</b>:</p>
-      <div class="code-wrap">
-        <button class="copy-btn" onclick="copyScript(this)">Copy</button>
-<pre>// @bth_script_v3
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#09090b" name="theme-color"/><meta content="BTH OS scripting documentation: build indicators with BTH Script v3 and explore the BTH Indicator Engine v6." name="description"/><title>BTH Script Documentation | BTH OS</title><style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#101216;--ink:#eceef1;--muted:#929aa6;--line:#ffffff14;--accent:#65c7bf;--code:#0d1117;--soft:#122227;--shadow:#0003}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--panel:#f7f9fa;--ink:#19232d;--muted:#64717c;--line:#152e4217;--accent:#167f7d;--code:#f5f7f9;--soft:#edf7f5;--shadow:#1231}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.8 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.skip{position:absolute;top:-100px;left:20px;background:var(--panel);padding:12px;z-index:20}.skip:focus{top:10px}
+.topbar{height:85px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:750;letter-spacing:-.8px}.brand-mark{width:12px;height:21px;border-radius:2px;transform:skew(-12deg);background:linear-gradient(140deg,#f2f2fc,#9295aa)}.brand small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line);padding-left:14px;margin-left:4px;font-weight:500}.top-links{display:flex;align-items:center;gap:25px;font-size:12px;color:var(--muted)}.top-links a:hover{color:var(--accent)}.theme,.menu{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:0 14px;cursor:pointer}.menu{display:none}.download{background:var(--ink);color:var(--bg)!important;padding:10px 17px;border-radius:6px;font-weight:650}
+.layout{max-width:1460px;margin:auto;display:grid;grid-template-columns:255px minmax(0,1fr)}.sidebar{padding:38px 23px 30px 32px;border-right:1px solid var(--line);position:sticky;top:0;height:100dvh;overflow:auto}.side-label{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin:0 0 18px 10px;font-weight:650}.nav-item{display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:5px;font-size:12px;margin-bottom:5px;color:var(--muted)}.nav-item span{font-size:9px;opacity:.6}.nav-item:hover{color:var(--ink);background:var(--panel)}.nav-item.active{background:var(--soft);color:var(--accent)}.side-note{border-top:1px solid var(--line);margin:30px 10px 0;padding-top:22px;font-size:11px;color:var(--muted)}.status-dot{display:inline-block;width:6px;height:6px;background:#45c895;border-radius:50%;margin-right:6px}.side-note code{font-size:10px}.content{padding:50px clamp(24px,5vw,85px) 0;min-width:0;max-width:1080px}.eyebrow,.section-label{font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-weight:650}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.06;letter-spacing:-.065em;font-weight:550;margin:17px 0 22px}.hero p{max-width:640px;color:var(--muted);font-size:14px;margin-bottom:25px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:5px;padding:4px 10px;font-size:10px;color:var(--muted)}.hero{padding-bottom:34px;border-bottom:1px solid var(--line)}
+.doc-section{padding:42px 0;border-bottom:1px solid var(--line);min-width:0}.doc-section h2{font-size:clamp(24px,3vw,32px);line-height:1.25;font-weight:550;letter-spacing:-.04em;margin:13px 0 18px;overflow-wrap:anywhere}.doc-section p,.doc-section li{color:var(--muted);font-size:13px;line-height:1.95}.doc-section b,.doc-section strong{font-weight:600;color:var(--ink)}.doc-section ul{padding-left:20px}.doc-section li{padding-left:4px;margin:9px 0}.doc-section a{color:var(--accent);text-decoration:underline}code{font:12px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}p code,li code{background:var(--panel);color:var(--accent);border:1px solid var(--line);padding:2px 5px;border-radius:4px}.code-block{margin:25px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--code)}.code-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 16px;color:var(--muted);font-size:10px}.copy{min-height:32px;padding:3px 11px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:4px;cursor:pointer;font-size:10px}.code-block pre{margin:0;padding:22px;overflow:auto;tab-size:2;max-width:100%;line-height:1.9}.code-block pre code{white-space:pre;overflow-wrap:normal;color:var(--ink)}.code-comment{color:var(--accent)}.notice{border-left:2px solid var(--accent);padding:15px 20px;background:var(--panel);margin:20px 0}.doc-section [role=note]{font-size:12px}.page-footer{padding:30px 0 36px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.page-footer a{color:var(--ink)}.next-section{display:flex;justify-content:space-between;align-items:center;padding:25px 0;margin-top:8px;color:var(--muted);font-size:12px}.next-section a{color:var(--accent)}
+@media(min-width:1550px){.content{max-width:none}}@media(max-width:900px){.layout{grid-template-columns:210px minmax(0,1fr)}.sidebar{padding-left:18px;padding-right:14px}.content{padding-left:30px;padding-right:30px}.brand small{display:none}.top-links{gap:15px}.topbar{padding:0 24px}}
+@media(max-width:680px){html{scroll-padding-top:18px}.topbar{height:74px;padding:0 16px;gap:12px}.brand{font-size:17px}.top-links{gap:7px}.top-links>a:not(.download){display:none}.download{font-size:10px;padding:9px 10px}.theme{padding:0 11px}.menu{display:inline-flex;align-items:center;justify-content:center;padding:0 11px}.layout{display:block}.sidebar{display:none;position:relative;height:auto;max-height:65dvh;border-right:0;border-bottom:1px solid var(--line);padding:20px 16px}.sidebar.open{display:block}.side-note{display:none}.content{padding:32px 20px 0}.hero h1{font-size:42px}.hero p{font-size:13px}.doc-section{padding:32px 0}.code-block pre{padding:16px}.code-block pre code{font-size:11px}.page-footer{font-size:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><a class="skip" href="#main">Skip to documentation</a><header class="topbar"><a class="brand" href="https://bthalgo.com/"><span aria-hidden="true" class="brand-mark"></span>BTH ALGO<small>Documentation</small></a><nav aria-label="Website" class="top-links"><a href="https://bthalgo.com/">Home</a><a href="https://bthalgo.com/pricing/">Pricing</a><button aria-label="Switch theme" class="theme" id="theme">☀</button><button aria-controls="sidebar" aria-expanded="false" aria-label="Toggle documentation menu" class="menu" id="menu">☰</button></nav></header><div class="layout"><aside class="sidebar" id="sidebar"><p class="side-label">Build with BTH</p><nav aria-label="Documentation sections"><a class="nav-item" href="#quickstart"><span>01</span>Quick start</a><a class="nav-item" href="#inputs"><span>02</span>Inputs &amp; settings</a><a class="nav-item" href="#helpers"><span>03</span>Built-in helpers</a><a class="nav-item" href="#visuals"><span>04</span>Visuals &amp; panels</a><a class="nav-item" href="#alerts"><span>05</span>Alerts &amp; Telegram</a><a class="nav-item" href="#engine-v6"><span>06</span>BTH Script v6</a></nav><div class="side-note"><span class="status-dot"></span>Native scripting<br/><p>Write your logic.<br/>Make the chart your own.</p><code>@bth_script_v3</code><br/><code>//bth_script_v6</code></div></aside><main class="content" id="main"><div class="hero"><span class="eyebrow">BTH OS / Developer docs</span><h1>Your ideas.<br/>Your indicators.</h1><p>Build custom indicators, plot signals and connect alerts to your workflow. Start with native ES6 / TypeScript, or explore the independent BTH Script v6 engine.</p><div class="chips"><span class="chip">ES6 / TypeScript</span><span class="chip">On-chart indicators</span><span class="chip">Windows · Android · Web</span></div></div><section aria-labelledby="title-quickstart" class="doc-section" id="quickstart"><div class="section-label">01 / Quick start</div>
+<h2 id="title-quickstart">Your First @bth_script_v3 Indicator (EMA 9/21 Crossover)</h2>
+<p>Paste this native ES6 / TypeScript script into <b>Indicators &amp; Strategies → My Scripts</b> inside BTH Terminal and click <b>Add to Chart</b>:</p>
+<div>
+<button>Copy</button>
+<pre><code>// @bth_script_v3
 export const meta = {
   name: "BTH EMA 9/21 Crossover",
   overlay: true,
@@ -174,81 +45,61 @@ export function calculate(candles, inputs, ta) {
     ],
     markers
   };
-}</pre>
-      </div>
-    </div>
-
-    <!-- 2. Inputs -->
-    <div class="card glass" id="v3-inputs">
-      <span class="badge">2. ES6 Inputs Schema</span>
-      <h2>Configurable Settings</h2>
-      <p>Define <code class="inline">meta.inputs</code> in ES6 — every field auto-renders in <b>Settings → Inputs</b>:</p>
-      <ul class="ls">
-        <li><code class="inline">{ type: "int", default: 14, min: 1 }</code> — Integer lengths</li>
-        <li><code class="inline">{ type: "float", default: 2.0, step: 0.1 }</code> — Multipliers &amp; thresholds</li>
-        <li><code class="inline">{ type: "bool", default: true }</code> — Toggle signals or bands</li>
-        <li><code class="inline">{ type: "select", options: ["EMA","SMA"] }</code> — Mode selectors</li>
-      </ul>
-    </div>
-
-    <!-- 3. Built-in TA -->
-    <div class="card glass" id="v3-ta">
-      <span class="badge">3. Native ES6 Helpers (ta.*)</span>
-      <h2>Built-in Math &amp; Indicators</h2>
-      <p>Zero-latency TypeScript/ES6 execution on <code class="inline">candles</code> (<code class="inline">open</code>, <code class="inline">high</code>, <code class="inline">low</code>, <code class="inline">close</code>, <code class="inline">volume</code>):</p>
-      <ul class="ls">
-        <li><code class="inline">ta.ema(series, len)</code> / <code class="inline">ta.sma(series, len)</code></li>
-        <li><code class="inline">ta.rsi(series, len)</code> / <code class="inline">ta.atr(candles, len)</code></li>
-        <li><code class="inline">ta.highest(series, len)</code> / <code class="inline">ta.lowest(series, len)</code></li>
-        <li>Full ES6 <code class="inline">Math</code>, <code class="inline">Array.map</code>, <code class="inline">Float64Array</code> support</li>
-      </ul>
-    </div>
-
-    <!-- 4. Plotting & Tables -->
-    <div class="card glass" id="v3-visuals">
-      <span class="badge">4. Visuals &amp; Info Panels</span>
-      <h2>Plots, Markers &amp; Tables</h2>
-      <p>Return clean render objects from <code class="inline">calculate()</code>:</p>
-      <ul class="ls">
-        <li><code class="inline">plots: [{ id, data, color, lineWidth }]</code> — Line overlays</li>
-        <li><code class="inline">markers: [{ time, position, color, text }]</code> — BUY/SELL signals</li>
-        <li><code class="inline">hlines: [{ price, color, title }]</code> — Horizontal levels</li>
-        <li><code class="inline">table: { position: "top_right", rows: [...] }</code> — Live info panel</li>
-      </ul>
-    </div>
-
-    <!-- 5. Alerts & How to Run -->
-    <div class="card glass" id="v3-alerts">
-      <span class="badge">5. Alerts &amp; Execution</span>
-      <h2>Notifications &amp; Telegram</h2>
-      <p>Trigger instant alerts on Web, Windows EXE, Android APK, and Telegram:</p>
-      <ul class="ls">
-        <li>Return <code class="inline">alerts: [{ condition, title, message }]</code> from <code class="inline">calculate()</code></li>
-        <li>Open indicator <b>Settings → Alerts</b> tab</li>
-        <li>Enable <b>Notification</b>, <b>Push Notification</b>, or <b>Telegram Forwarding</b></li>
-        <li>Click <b>Apply Changes</b> to activate real-time triggers</li>
-      </ul>
-    </div>
-
-    <!-- 6. @bth_script_v6 -->
-    <div class="card glass full" id="bth-script-v6" style="border-color:rgba(76,141,255,.45);box-shadow:0 0 0 1px rgba(76,141,255,.18), var(--shadow)">
-      <span class="badge" style="background:rgba(76,141,255,.16);color:var(--blue);border-color:rgba(76,141,255,.4)">06 · //bth_script_v6 · BTH Indicator Engine v6</span>
-      <h2>BTH Indicator Engine v6 — BTH Script</h2>
-      <p><b>Multi-Version Auto-Detection:</b> Supports both <code class="inline">//bth_script_v6</code> and industry-standard <code class="inline">//@version=5</code> / <code class="inline">//@version=6</code> indicator syntax — paste your existing v5/v6 scripts directly without rewriting.</p>
-      <p><b>Current Engine Status:</b> BTH Script v6 is under active upgrade and currently supports <b>77 built-in functions</b> strictly for <b>Indicators</b>. <b>Strategy</b> (<code class="inline">strategy.*</code>) support is not yet included and will be added in an upcoming update.</p>
-      <div class="disclaimer-box">
-        <strong>⚠ Disclaimer &amp; Non-Affiliation Notice</strong>
+}</code></pre>
+</div>
+</section><section aria-labelledby="title-inputs" class="doc-section" id="inputs"><div class="section-label">02 / Inputs &amp; settings</div>
+<h2 id="title-inputs">Configurable Settings</h2>
+<p>Define <code>meta.inputs</code> in ES6 — every field auto-renders in <b>Settings → Inputs</b>:</p>
+<ul>
+<li><code>{ type: "int", default: 14, min: 1 }</code> — Integer lengths</li>
+<li><code>{ type: "float", default: 2.0, step: 0.1 }</code> — Multipliers &amp; thresholds</li>
+<li><code>{ type: "bool", default: true }</code> — Toggle signals or bands</li>
+<li><code>{ type: "select", options: ["EMA","SMA"] }</code> — Mode selectors</li>
+</ul>
+</section><section aria-labelledby="title-helpers" class="doc-section" id="helpers"><div class="section-label">03 / Built-in helpers</div>
+<h2 id="title-helpers">Built-in Math &amp; Indicators</h2>
+<p>Zero-latency TypeScript/ES6 execution on <code>candles</code> (<code>open</code>, <code>high</code>, <code>low</code>, <code>close</code>, <code>volume</code>):</p>
+<ul>
+<li><code>ta.ema(series, len)</code> / <code>ta.sma(series, len)</code></li>
+<li><code>ta.rsi(series, len)</code> / <code>ta.atr(candles, len)</code></li>
+<li><code>ta.highest(series, len)</code> / <code>ta.lowest(series, len)</code></li>
+<li>Full ES6 <code>Math</code>, <code>Array.map</code>, <code>Float64Array</code> support</li>
+</ul>
+</section><section aria-labelledby="title-visuals" class="doc-section" id="visuals"><div class="section-label">04 / Visuals &amp; panels</div>
+<h2 id="title-visuals">Plots, Markers &amp; Tables</h2>
+<p>Return clean render objects from <code>calculate()</code>:</p>
+<ul>
+<li><code>plots: [{ id, data, color, lineWidth }]</code> — Line overlays</li>
+<li><code>markers: [{ time, position, color, text }]</code> — BUY/SELL signals</li>
+<li><code>hlines: [{ price, color, title }]</code> — Horizontal levels</li>
+<li><code>table: { position: "top_right", rows: [...] }</code> — Live info panel</li>
+</ul>
+</section><section aria-labelledby="title-alerts" class="doc-section" id="alerts"><div class="section-label">05 / Alerts &amp; Telegram</div>
+<h2 id="title-alerts">Notifications &amp; Telegram</h2>
+<p>Trigger instant alerts on Web, Windows EXE, Android APK, and Telegram:</p>
+<ul>
+<li>Return <code>alerts: [{ condition, title, message }]</code> from <code>calculate()</code></li>
+<li>Open indicator <b>Settings → Alerts</b> tab</li>
+<li>Enable <b>Notification</b>, <b>Push Notification</b>, or <b>Telegram Forwarding</b></li>
+<li>Click <b>Apply Changes</b> to activate real-time triggers</li>
+</ul>
+</section><section aria-labelledby="title-engine-v6" class="doc-section" id="engine-v6"><div class="section-label">06 / BTH Script v6</div>
+<h2 id="title-engine-v6">BTH Indicator Engine v6 — BTH Script</h2>
+<p><b>Multi-Version Auto-Detection:</b> Supports both <code>//bth_script_v6</code> and industry-standard <code>//@version=5</code> / <code>//@version=6</code> indicator syntax — paste your existing v5/v6 scripts directly without rewriting.</p>
+<p><b>Current Engine Status:</b> BTH Script v6 is under active upgrade and currently supports <b>77 built-in functions</b> strictly for <b>Indicators</b>. <b>Strategy</b> (<code>strategy.*</code>) support is not yet included and will be added in an upcoming update.</p>
+<div>
+<strong>⚠ Disclaimer &amp; Non-Affiliation Notice</strong>
         BTH Indicator Engine v6 (BTH Script) is an independent software project developed by <b>BEGINNER TRADER HELPER by Sadanand</b>. It is <b>NOT</b> affiliated with, endorsed by, sponsored by, or connected to <b>TradingView, Inc.</b> or <b>Pine Script™</b> in any way. All third-party product names and trademarks belong to their respective owners.
       </div>
-      <ul class="ls">
-        <li><b>Technical Analysis:</b> <code class="inline">ta.sma</code>, <code class="inline">ta.ema</code>, <code class="inline">ta.rma</code>, <code class="inline">ta.wma</code>, <code class="inline">ta.vwma</code>, <code class="inline">ta.rsi</code>, <code class="inline">ta.macd</code>, <code class="inline">ta.bb</code>, <code class="inline">ta.atr</code>, <code class="inline">ta.supertrend</code>, <code class="inline">ta.pivothigh</code>, <code class="inline">ta.pivotlow</code>, <code class="inline">ta.dmi</code>, <code class="inline">ta.kc</code></li>
-        <li><b>Drawings &amp; Tables:</b> <code class="inline">line</code>, <code class="inline">label</code>, <code class="inline">box</code>, <code class="inline">table</code>, <code class="inline">linefill</code>, <code class="inline">polyline</code></li>
-        <li><b>Plotting &amp; Alerts:</b> <code class="inline">plot</code>, <code class="inline">plotshape</code>, <code class="inline">plotchar</code>, <code class="inline">hline</code>, <code class="inline">fill</code>, <code class="inline">bgcolor</code>, <code class="inline">alertcondition</code></li>
-      </ul>
-      <p id="v6-example" style="margin-top:6px"><b>Example <code class="inline">//bth_script_v6</code> Indicator:</b></p>
-      <div class="code-wrap">
-        <button class="copy-btn" onclick="copyScript(this)">Copy</button>
-<pre>//bth_script_v6
+<ul>
+<li><b>Technical Analysis:</b> <code>ta.sma</code>, <code>ta.ema</code>, <code>ta.rma</code>, <code>ta.wma</code>, <code>ta.vwma</code>, <code>ta.rsi</code>, <code>ta.macd</code>, <code>ta.bb</code>, <code>ta.atr</code>, <code>ta.supertrend</code>, <code>ta.pivothigh</code>, <code>ta.pivotlow</code>, <code>ta.dmi</code>, <code>ta.kc</code></li>
+<li><b>Drawings &amp; Tables:</b> <code>line</code>, <code>label</code>, <code>box</code>, <code>table</code>, <code>linefill</code>, <code>polyline</code></li>
+<li><b>Plotting &amp; Alerts:</b> <code>plot</code>, <code>plotshape</code>, <code>plotchar</code>, <code>hline</code>, <code>fill</code>, <code>bgcolor</code>, <code>alertcondition</code></li>
+</ul>
+<p><b>Example <code>//bth_script_v6</code> Indicator:</b></p>
+<div>
+<button>Copy</button>
+<pre><code>//bth_script_v6
 indicator("BTH v6 EMA 9/21 Crossover", overlay=true)
 
 fastLen = input.int(9, "Fast EMA", minval=1)
@@ -267,38 +118,11 @@ plotshape(buySignal, title="BUY", style=shape.labelup, location=location.belowba
 plotshape(sellSignal, title="SELL", style=shape.labeldown, location=location.abovebar, color=color.red, text="SELL")
 
 alertcondition(buySignal, title="v6 Buy", message="BTH Script v6: BUY Signal")
-alertcondition(sellSignal, title="v6 Sell", message="BTH Script v6: SELL Signal")</pre>
-      </div>
-    </div>
-  </section>
-  </div>
-</main>
-
-<footer class="w">
-  <p style="color:var(--mute);font-size:12px;max-width:720px;margin:0 auto 12px">Risk Disclosure &amp; Regulatory Disclaimer: Beginner Trader Helper™ and BTH OS 3.0 are educational and analytical trading software utilities. We are NOT registered with SEBI, SEC, or any financial authority, and we do NOT provide financial or investment advice. Trading involves substantial financial risk.</p>
-  BTH OS 3.0 · Beginner Trader Helper by Sadanand · <a href="https://bthalgo.com/pricing/" style="color:var(--teal)">Back to Pricing</a> · <a href="https://bthalgo.com" style="color:var(--blue)">Back to Main Website (bthalgo.com)</a>
-</footer>
-
-<script>
-const applyTheme=t=>{if(t==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');const b=document.getElementById('themeToggle');if(b)b.textContent=t==='light'?'☀️':'🌙';localStorage.setItem('bth-theme',t);};
-applyTheme(localStorage.getItem('bth-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
-document.getElementById('themeToggle').onclick=()=>{const c=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';applyTheme(c==='light'?'dark':'light');};
-document.getElementById('menuBtn').onclick=()=>{document.getElementById('mobileMenu').classList.toggle('open');};
-function copyScript(btn){
-  const code=btn.parentElement.querySelector('pre').innerText;
-  navigator.clipboard.writeText(code).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy',1500);});
-}
-// Clean sidebar active state on click (no jumping between side-by-side grid cards)
-(function(){
-  const links=Array.from(document.querySelectorAll('.docs-sidebar .side-link'));
-  if(!links.length)return;
-  links.forEach(link=>{
-    link.addEventListener('click',()=>{
-      links.forEach(l=>l.classList.remove('active'));
-      link.classList.add('active');
-    });
-  });
-})();
-</script>
-</body>
-</html>
+alertcondition(sellSignal, title="v6 Sell", message="BTH Script v6: SELL Signal")</code></pre>
+</div>
+</section><footer class="page-footer"><span>© 2026-27 Beginner Trader Helper™. All rights reserved.</span><a href="https://bthalgo.com/">Back to BTH ALGO ↗</a></footer></main></div><script>(()=>{
+const root=document.documentElement,button=document.getElementById('theme');let saved;try{saved=localStorage.getItem('bth-theme')}catch{}const pref=matchMedia('(prefers-color-scheme: light)');function set(t){root.dataset.theme=t;button.textContent=t==='light'?'☾':'☀';button.setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' theme');document.querySelector('meta[name=theme-color]').content=t==='light'?'#ffffff':'#09090b'}set(saved||(pref.matches?'light':'dark'));button.onclick=()=>{saved=root.dataset.theme==='light'?'dark':'light';set(saved);try{localStorage.setItem('bth-theme',saved)}catch{}};pref.addEventListener('change',e=>{if(!saved)set(e.matches?'light':'dark')});
+const menu=document.getElementById('menu'),side=document.getElementById('sidebar');function close(){side.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.onclick=()=>{const open=side.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});side.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+document.querySelectorAll('pre').forEach((pre,i)=>{const wrapper=document.createElement('div');wrapper.className='code-block';pre.before(wrapper);const top=document.createElement('div');top.className='code-top';const label=document.createElement('span');label.textContent=i===0?'BTH Script v3 · ES6 / TypeScript':'BTH Script v6 · Indicator';const copy=document.createElement('button');copy.type='button';copy.className='copy';copy.textContent='Copy code';copy.setAttribute('aria-label','Copy '+label.textContent+' example');top.append(label,copy);wrapper.append(top,pre);copy.onclick=async()=>{const text=pre.textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity=0;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error()}copy.textContent='Copied ✓'}catch{copy.textContent='Select code';const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range)}setTimeout(()=>copy.textContent='Copy code',2200)}});
+const links=[...side.querySelectorAll('.nav-item')];function active(id){links.forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}active(location.hash.slice(1)||'quickstart');let queued=false;function sync(){queued=false;let current='quickstart';document.querySelectorAll('.doc-section').forEach(s=>{if(s.getBoundingClientRect().top<150)current=s.id});active(current)}window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(sync)}},{passive:true});
+})();</script></body></html>
