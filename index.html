@@ -19,15 +19,15 @@
 <meta content="en_IN" property="og:locale"/>
 <meta content="BTH ALGO Official | BTH OS Trading Tools &amp; Courses" property="og:title"/>
 <meta content="Explore BTH OS for Windows and Android, trading tools and BTH Algo courses. Compare free and PRO plans, features and broker integrations." property="og:description"/>
-<meta content="https://bthalgo.com/images/bth-os-social.jpg" property="og:image"/>
+<meta content="https://bthalgo.com/images/bth-home/social-new.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
-<meta content="675" property="og:image:height"/>
+<meta content="630" property="og:image:height"/>
 <meta content="BTH OS professional trading dashboard for Windows and Android" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="https://bthalgo.com/" name="twitter:url"/>
 <meta content="BTH ALGO Official | BTH OS Trading Tools &amp; Courses" name="twitter:title"/>
 <meta content="Explore BTH OS for Windows and Android, trading tools and BTH Algo courses. Compare free and PRO plans, features and broker integrations." name="twitter:description"/>
-<meta content="https://bthalgo.com/images/bth-os-social.jpg" name="twitter:image"/>
+<meta content="https://bthalgo.com/images/bth-home/social-new.jpg" name="twitter:image"/>
 <meta content="BTH OS professional trading dashboard for Windows and Android" name="twitter:image:alt"/>
 <!-- Favicon: original production logo preserved -->
 <link href="https://bthalgo.com/images/logo.png" rel="icon" type="image/png"/>
@@ -2736,11 +2736,7 @@ html[data-theme="light"] #bth-festival-promo .anniversary-seal{color:#8d5f17;bor
 @media(max-width:740px){#bth-festival-promo .anniversary-banner{padding:24px 18px 44px}#bth-festival-promo .anniversary-banner h2{font-size:clamp(24px,7vw,29px)}#bth-festival-promo .anniversary-seal{width:38px;height:44px;left:10px;bottom:7px;border-radius:45%}#bth-festival-promo .anniversary-seal strong{font-size:23px}#bth-festival-promo .anniversary-seal>span{font-size:4px}#bth-festival-promo .anniversary-seal small{font-size:5px}#bth-festival-promo .anniversary-banner .fest-foot{left:60px;right:15px;font-size:5.5px}}
 </style>
 <!-- Script -->
-
-
-
 <!-- Optional festival component behavior; no dependencies -->
-
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://bthalgo.com/#organization", "name": "Beginner Trader Helper", "alternateName": ["BTH ALGO", "BTH OS"], "url": "https://bthalgo.com/", "logo": "https://bthalgo.com/images/logo.png", "sameAs": ["https://www.youtube.com/c/beginnertraderhelper", "https://www.instagram.com/beginner_trader_helper/"]}, {"@type": "WebSite", "@id": "https://bthalgo.com/#website", "url": "https://bthalgo.com/", "name": "BTH ALGO", "alternateName": "BTHALGO.COM", "publisher": {"@id": "https://bthalgo.com/#organization"}, "inLanguage": "en-IN"}, {"@type": "WebPage", "@id": "https://bthalgo.com/#webpage", "url": "https://bthalgo.com/", "name": "BTH ALGO Official | BTH OS Trading Tools & Courses", "description": "Explore BTH OS for Windows and Android, trading tools and BTH Algo courses. Compare free and PRO plans, features and broker integrations.", "isPartOf": {"@id": "https://bthalgo.com/#website"}, "about": {"@id": "https://bthalgo.com/#organization"}, "inLanguage": "en-IN"}]}</script>
 <style>#bthos-features{
   --ink:#eef2ff;--mute:#a4aec8;--teal:#2de2c0;--blue:#4c8dff;--vio:#8b5cf6;--pink:#ff5fa2;--amber:#f5b83d;
@@ -2932,7 +2928,15 @@ html[data-theme="light"] #bthos-features .bg{display:none}
 #bthos-features .bos-hero{padding-top:20px;padding-bottom:28px}
 @media(max-width:799px){#bthos-features .bos-hero{padding-top:8px;padding-bottom:20px}}
 </style>
-</head>
+<style>
+/* Decorative silent demo players; never show browser playback chrome. */
+#bthos-features video.bos-demo-video{pointer-events:none;-webkit-user-select:none;user-select:none}
+#bthos-features video::-webkit-media-controls,
+#bthos-features video::-webkit-media-controls-enclosure,
+#bthos-features video::-webkit-media-controls-panel,
+#bthos-features video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+</style>
+<meta content="image/jpeg" property="og:image:type"/></head>
 <body>
 <div aria-hidden="true" class="ambient"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
 <!-- Ambient Backdrop -->
@@ -3073,7 +3077,7 @@ html[data-theme="light"] #bthos-features .bg{display:none}
 </div>
 <div class="bos-stage">
 <div class="bos-hf bos-glass" data-z="" id="bos-tilt">
-<video aria-label="BTH Terminal workspace video demonstration" class="bos-demo-video" height="899" loop="" muted="" playsinline="" poster="images/bth-home/multichart.webp" preload="none" width="1521">
+<video aria-label="BTH Terminal workspace video demonstration" class="bos-demo-video" disablepictureinpicture="" disableremoteplayback="" height="899" loop="" muted="" playsinline="" poster="images/bth-home/multichart.webp" preload="none" tabindex="-1" webkit-playsinline="" width="1521">
 <source data-src="images/bth-home/demo.mp4" type="video/mp4"/>
 Your browser does not support embedded video. <a href="images/bth-home/demo.mp4">Watch the workspace demo</a>.
 </video>
@@ -3084,29 +3088,29 @@ Your browser does not support embedded video. <a href="images/bth-home/demo.mp4"
 <div class="bos-tx"><span class="bos-k">BTH Scalping Algo</span><h2>Signals you can read at a glance</h2>
 <p>BUY and SELL labels sit on the exact candle, with TP1 and TP2 markers as the trade moves.</p>
 <ul class="bos-ls"><li>TP1 and TP2 hit markers on the chart</li><li>Performance panel: TP hits, SL hits, total trades</li><li>Filtered signals counter and engine status</li></ul></div>
-<div class="bos-sh bos-glass" data-z=""><video aria-label="BTH Scalping Algo video demonstration" class="bos-demo-video" height="900" loop="" muted="" playsinline="" poster="images/bth-home/indicator.webp" preload="none" width="1522"><source data-src="images/bth-home/Indicator.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Indicator.mp4">Watch the indicator demo</a>.</video></div>
+<div class="bos-sh bos-glass" data-z=""><video aria-label="BTH Scalping Algo video demonstration" class="bos-demo-video" disablepictureinpicture="" disableremoteplayback="" height="900" loop="" muted="" playsinline="" poster="images/bth-home/indicator.webp" preload="none" tabindex="-1" webkit-playsinline="" width="1522"><source data-src="images/bth-home/Indicator.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Indicator.mp4">Watch the indicator demo</a>.</video></div>
 </div></div></section>
 <section class="bos-f" id="bos-ai-analyzer" style="--c:var(--blue)">
 <div class="bos-w"><div class="bos-card bos-r bos-glass bos-rv">
 <div class="bos-tx"><span class="bos-k">BTH AI ANALYZER</span><h2>Scan your chart. Get clearer context.</h2><p>Scan a chart with BTH AI Analyzer to get AI-generated insights into its visible price action and market structure.</p></div>
-<div class="bos-sh bos-glass"><video aria-label="BTH AI Analyzer chart scanning demonstration" class="bos-demo-video" loop="" muted="" playsinline="" poster="images/bth-home/multichart.webp" preload="none"><source data-src="images/bth-home/Analyzer.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Analyzer.mp4">Watch the BTH AI Analyzer demo</a>.</video></div>
+<div class="bos-sh bos-glass"><video aria-label="BTH AI Analyzer chart scanning demonstration" class="bos-demo-video" disablepictureinpicture="" disableremoteplayback="" loop="" muted="" playsinline="" poster="images/bth-home/multichart.webp" preload="none" tabindex="-1" webkit-playsinline=""><source data-src="images/bth-home/Analyzer.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Analyzer.mp4">Watch the BTH AI Analyzer demo</a>.</video></div>
 </div></div></section>
 <section class="bos-f" id="bos-heatmap" style="--c:var(--vio)"><div class="bos-w"><div class="bos-card bos-r bos-glass bos-rv">
 <div class="bos-tx"><span class="bos-k">BTH Pro Tools</span><h2>Noise Free Order Flow + Order Blocks</h2>
 <p>A simplified take on complex order flow. Read market momentum without adding noise to your chart.</p>
 <ul class="bos-ls"><li>Noise-free order flow shows true momentum</li><li>Order blocks create key levels automatically</li><li>Each level shows its success percentage</li><li>Works on top of your existing chart setup</li></ul></div>
-<div class="bos-sh bos-glass" data-z=""><video aria-label="BTH Order Flow video demonstration" class="bos-demo-video" height="909" loop="" muted="" playsinline="" poster="images/bth-home/institutional-heatmap.webp" preload="none" width="1790"><source data-src="images/bth-home/Orderflow.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Orderflow.mp4">Watch the Order Flow demo</a>.</video></div>
+<div class="bos-sh bos-glass" data-z=""><video aria-label="BTH Order Flow video demonstration" class="bos-demo-video" disablepictureinpicture="" disableremoteplayback="" height="909" loop="" muted="" playsinline="" poster="images/bth-home/institutional-heatmap.webp" preload="none" tabindex="-1" webkit-playsinline="" width="1790"><source data-src="images/bth-home/Orderflow.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Orderflow.mp4">Watch the Order Flow demo</a>.</video></div>
 </div></div></section>
 <section class="bos-f" id="bos-replay" style="--c:var(--vio)"><div class="bos-w"><div class="bos-card bos-glass bos-rv">
 <div class="bos-tx"><span class="bos-k">Bar replay and paper trading</span><h2>Practice on past candles. Risk nothing.</h2>
 <p>Replay any session candle by candle and place virtual orders. Test your plan before you use real money.</p>
 <ul class="bos-ls"><li>Play, step and speed controls</li><li>Trade Spot, ATM Call or ATM Put</li><li>Market, limit and stop orders with take profit and stop loss</li><li>Live net P&amp;L, trade count and win rate</li></ul></div>
-<div class="bos-sh bos-glass" data-z=""><video aria-label="Bar replay and paper trading video demonstration" class="bos-demo-video" height="899" loop="" muted="" playsinline="" poster="images/bth-home/replay-trading.webp" preload="none" width="1519"><source data-src="images/bth-home/Barreplay.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Barreplay.mp4">Watch the bar replay demo</a>.</video></div>
+<div class="bos-sh bos-glass" data-z=""><video aria-label="Bar replay and paper trading video demonstration" class="bos-demo-video" disablepictureinpicture="" disableremoteplayback="" height="899" loop="" muted="" playsinline="" poster="images/bth-home/replay-trading.webp" preload="none" tabindex="-1" webkit-playsinline="" width="1519"><source data-src="images/bth-home/Barreplay.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Barreplay.mp4">Watch the bar replay demo</a>.</video></div>
 </div></div></section>
 <section class="bos-f" id="bos-volume-footprint" style="--c:var(--teal)">
 <div class="bos-w"><div class="bos-card bos-glass bos-rv">
 <div class="bos-tx"><span class="bos-k">Advanced candle</span><h2>Volume Footprint &amp; Season Volume Profile and Real Volume Candle</h2><p>Read volume at price, session activity, and candle-level participation in one view for clearer market context.</p></div>
-<div class="bos-sh bos-glass"><video aria-label="Volume Footprint, Season Volume Profile and Real Volume Candle demonstration" class="bos-demo-video" loop="" muted="" playsinline="" poster="images/bth-home/multichart.webp" preload="none"><source data-src="images/bth-home/Volumecandle.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Volumecandle.mp4">Watch the volume candle demo</a>.</video></div>
+<div class="bos-sh bos-glass"><video aria-label="Volume Footprint, Season Volume Profile and Real Volume Candle demonstration" class="bos-demo-video" disablepictureinpicture="" disableremoteplayback="" loop="" muted="" playsinline="" poster="images/bth-home/multichart.webp" preload="none" tabindex="-1" webkit-playsinline=""><source data-src="images/bth-home/Volumecandle.mp4" type="video/mp4"/>Your browser does not support embedded video. <a href="images/bth-home/Volumecandle.mp4">Watch the volume candle demo</a>.</video></div>
 </div></div></section>
 <section class="bos-f" id="bos-chain" style="--c:var(--blue)"><div class="bos-w"><div class="bos-card bos-r bos-glass bos-rv">
 <div class="bos-tx"><span class="bos-k">Option chain</span><h2>See where the big money is positioned</h2>
@@ -3586,15 +3590,24 @@ Your browser does not support embedded video. <a href="images/bth-home/demo.mp4"
 // Load only near the viewport; play only when visible. Never intercept document scroll.
 (() => {
  const videos=[...document.querySelectorAll('video.bos-demo-video')];
+ videos.forEach(v=>{v.controls=false;v.removeAttribute('controls');v.setAttribute('disablepictureinpicture','');v.setAttribute('disableremoteplayback','');v.setAttribute('controlslist','nodownload noplaybackrate noremoteplayback nofullscreen');v.setAttribute('webkit-playsinline','');v.muted=true;v.defaultMuted=true;v.tabIndex=-1;});
  const visible=new Set();
  function load(v){if(v.dataset.loaded)return;v.querySelectorAll('source[data-src]').forEach(s=>{s.src=s.dataset.src;});v.dataset.loaded='true';v.load();}
- function play(v){if(document.hidden||!visible.has(v))return;load(v);v.muted=true;const pending=v.play();if(pending)pending.catch(()=>{v.controls=true;});}
+ function play(v){if(document.hidden||!visible.has(v))return;load(v);v.muted=true;const pending=v.play();if(pending)pending.catch(()=>{/* Autoplay may be restricted; keep the poster without native controls. */});}
  if('IntersectionObserver' in window){
   const loader=new IntersectionObserver(items=>items.forEach(e=>{if(e.isIntersecting){load(e.target);loader.unobserve(e.target);}}),{rootMargin:'250px 0px'});
   const player=new IntersectionObserver(items=>items.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.25){visible.add(e.target);play(e.target);}else{visible.delete(e.target);e.target.pause();}}),{threshold:[0,.25]});
   videos.forEach(v=>{loader.observe(v);player.observe(v);});
- }else videos.forEach(v=>{v.controls=true;load(v);});
+ }else videos.forEach(v=>{load(v);v.muted=true;v.play().catch(()=>{});});
  document.addEventListener('visibilitychange',()=>videos.forEach(v=>{if(document.hidden)v.pause();else play(v);}));
 })();
+</script><script>
+// Network-first homepage updates, no localStorage/cookie deletion.
+if('serviceWorker' in navigator && location.protocol==='https:'){
+ navigator.serviceWorker.register('/bth-home-sw.js',{scope:'/',updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});}).catch(console.warn);
+ let refreshing=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing&&navigator.serviceWorker.controller){refreshing=true;location.reload();}});
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 </script></body>
 </html>
